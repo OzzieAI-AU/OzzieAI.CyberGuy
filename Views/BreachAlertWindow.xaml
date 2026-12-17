@@ -1,0 +1,68 @@
+<Window x:Class="OzzieAI.CyberGuy.Views.BreachAlertWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="CRITICAL BREACH ALERT - OzzieAI.CyberGuy"
+        Icon="/Assets/cyberguy.ico"
+        Height="390" Width="560" WindowStartupLocation="CenterScreen"
+        Topmost="True" ResizeMode="NoResize" WindowStyle="None"
+        Background="{StaticResource BgPrimary}">
+
+    <Border BorderBrush="{StaticResource AccentMagenta}" BorderThickness="2">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="54"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- Alert Header -->
+            <Border Grid.Row="0" Background="{StaticResource BreachGradient}" Padding="16,0"
+                    BorderBrush="{StaticResource AccentMagenta}" BorderThickness="0,0,0,1">
+                <DockPanel VerticalAlignment="Center">
+                    <Image Source="/Assets/cyberguy_icon.png" Width="34" Height="34" Margin="0,0,12,0"
+                           RenderOptions.BitmapScalingMode="HighQuality"/>
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock Text="⚠ SECURITY BREACH DETECTED" FontSize="16" FontWeight="ExtraBold"
+                                   Foreground="{StaticResource AccentMagenta}"/>
+                        <TextBlock x:Name="SourceSubtitle" Text="Real-Time Breach Sentinel"
+                                   FontSize="11" Foreground="{StaticResource TextPrimary}"/>
+                    </StackPanel>
+                </DockPanel>
+            </Border>
+
+            <!-- Breach Evidence Body -->
+            <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Padding="20,16">
+                <StackPanel>
+                    <TextBlock x:Name="BreachTitleText" Text="Critical Breach Indicator"
+                               FontSize="16" FontWeight="Bold" Foreground="{StaticResource TextPrimary}"
+                               TextWrapping="Wrap" Margin="0,0,0,6"/>
+
+                    <TextBlock x:Name="TimestampText" Text="Detected at --:--:--"
+                               FontSize="11.5" Foreground="{StaticResource AccentCyan}" Margin="0,0,0,12"/>
+
+                    <Border Background="{StaticResource BgCard}" CornerRadius="8" Padding="12"
+                            BorderBrush="{StaticResource AccentMagenta}" BorderThickness="1">
+                        <TextBlock x:Name="BreachDetailsText" TextWrapping="Wrap"
+                                   Foreground="{StaticResource TextPrimary}" FontFamily="Consolas" FontSize="12"/>
+                    </Border>
+
+                    <TextBlock x:Name="FixStatusText" Visibility="Collapsed" Margin="0,12,0,0"
+                               FontSize="12" FontWeight="SemiBold" Foreground="{StaticResource AccentLime}"
+                               TextWrapping="Wrap"/>
+                </StackPanel>
+            </ScrollViewer>
+
+            <!-- Action Footer -->
+            <Border Grid.Row="2" Background="{StaticResource BgSurface}" Padding="20,14"
+                    BorderBrush="{StaticResource BorderSubtle}" BorderThickness="0,1,0,0">
+                <DockPanel>
+                    <Button x:Name="ContainBtn" Content="⚡ AUTO-FIX &amp; CONTAIN NOW"
+                            Style="{StaticResource AutoFixButton}" Padding="16,9" FontSize="12.5"
+                            Click="ContainBtn_Click"/>
+                    <Button Content="Inspect in Dashboard" Style="{StaticResource GhostButton}"
+                            HorizontalAlignment="Right" Click="DismissBtn_Click"/>
+                </DockPanel>
+            </Border>
+        </Grid>
+    </Border>
+</Window>

@@ -1,0 +1,131 @@
+<Window x:Class="OzzieAI.CyberGuy.Views.SettingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="OzzieAI.CyberGuy - AI &amp; Sentinel Configuration"
+        Icon="/Assets/cyberguy.ico"
+        Height="650" Width="560" WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize" WindowStyle="None" AllowsTransparency="False"
+        Background="{StaticResource BgPrimary}">
+
+    <WindowChrome.WindowChrome>
+        <WindowChrome CaptionHeight="46" ResizeBorderThickness="0" GlassFrameThickness="0" CornerRadius="0"/>
+    </WindowChrome.WindowChrome>
+
+    <Border BorderBrush="{StaticResource AccentCyan}" BorderThickness="1">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="46"/>
+                <RowDefinition Height="2"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- Custom Neon Title Bar -->
+            <Grid Grid.Row="0" Background="{StaticResource BgSurface}" Margin="0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="14,0,0,0">
+                    <Image Source="/Assets/cyberguy_icon.png" Width="26" Height="26" Margin="0,0,10,0"
+                           RenderOptions.BitmapScalingMode="HighQuality"/>
+                    <TextBlock Text="LLM PROVIDER &amp; SENTINEL SETTINGS" FontSize="13" FontWeight="Bold"
+                               Foreground="{StaticResource TextPrimary}" VerticalAlignment="Center"/>
+                </StackPanel>
+
+                <Button Grid.Column="1" Content="✕" Style="{StaticResource TitleBarCloseButton}"
+                        Click="Cancel_Click" Margin="0,0,6,0" WindowChrome.IsHitTestVisibleInChrome="True"/>
+            </Grid>
+
+            <!-- 3-Color Neon Accent Strip -->
+            <Rectangle Grid.Row="1" Fill="{StaticResource HeroNeonGradient}"/>
+
+            <!-- Main Scrollable Form -->
+            <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto" Padding="24,18,24,10">
+                <StackPanel>
+                    <TextBlock Text="AI Provider Configuration" FontSize="17" FontWeight="Bold"
+                               Foreground="{StaticResource AccentCyan}"/>
+                    <TextBlock Text="Enter an API key (or pick a local provider) — models load automatically."
+                               Foreground="{StaticResource TextMuted}" FontSize="12" Margin="0,3,0,16"/>
+
+                    <!-- Provider -->
+                    <TextBlock Text="LLM Provider" Foreground="{StaticResource TextMuted}" FontSize="12" Margin="0,0,0,6"/>
+                    <ComboBox x:Name="ProviderCombo" SelectionChanged="ProviderCombo_SelectionChanged" Margin="0,0,0,14"/>
+
+                    <!-- Base URL -->
+                    <TextBlock Text="Endpoint Base URL" Foreground="{StaticResource TextMuted}" FontSize="12" Margin="0,0,0,6"/>
+                    <TextBox x:Name="BaseUrlBox" Style="{StaticResource DarkTextBox}" LostFocus="BaseUrlBox_LostFocus" Margin="0,0,0,14"/>
+
+                    <!-- API Key (Placed BEFORE Model so entering it auto-loads models!) -->
+                    <DockPanel Margin="0,0,0,6">
+                        <TextBlock Text="API Key" Foreground="{StaticResource TextMuted}" FontSize="12" VerticalAlignment="Center"/>
+                        <TextBlock x:Name="ApiKeyHint" Text="(Auto-loads models when entered)" Foreground="{StaticResource AccentLime}"
+                                   FontSize="11" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                    </DockPanel>
+                    <Grid Margin="0,0,0,14">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+
+                        <PasswordBox x:Name="ApiKeyBox" Style="{StaticResource DarkPasswordBox}"
+                                     PasswordChanged="ApiKeyBox_PasswordChanged" LostFocus="ApiKeyBox_LostFocus"/>
+                        <TextBox x:Name="ApiKeyPlainBox" Style="{StaticResource DarkTextBox}" Visibility="Collapsed"
+                                 TextChanged="ApiKeyPlainBox_TextChanged" LostFocus="ApiKeyBox_LostFocus"/>
+
+                        <Button x:Name="ToggleKeyBtn" Grid.Column="1" Content="Show" Style="{StaticResource GhostButton}"
+                                Margin="8,0,0,0" Padding="12,8" Click="ToggleKeyBtn_Click"/>
+                    </Grid>
+
+                    <!-- Auto-Loaded Model Selector -->
+                    <DockPanel Margin="0,0,0,6">
+                        <TextBlock Text="Model" Foreground="{StaticResource TextMuted}" FontSize="12" VerticalAlignment="Center"/>
+                        <TextBlock x:Name="ModelStatusText" Text="Ready" FontSize="11" FontWeight="SemiBold"
+                                   Foreground="{StaticResource TextMuted}" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                    </DockPanel>
+                    <Grid Margin="0,0,0,18">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+
+                        <ComboBox x:Name="ModelCombo" IsEditable="True" IsTextSearchEnabled="True"/>
+                        <Button x:Name="RefreshModelsBtn" Grid.Column="1" Content="↻ Load Models"
+                                Style="{StaticResource GhostButton}" Margin="8,0,0,0" Padding="12,8"
+                                Click="RefreshModelsBtn_Click"/>
+                    </Grid>
+
+                    <!-- Divider -->
+                    <Border Height="1" Background="{StaticResource BorderSubtle}" Margin="0,2,0,16"/>
+
+                    <!-- Auto-Scan & Breach Notification Settings -->
+                    <TextBlock Text="Auto-Scan &amp; Breach Alert Sentinel" FontSize="15" FontWeight="Bold"
+                               Foreground="{StaticResource AccentMagenta}" Margin="0,0,0,10"/>
+
+                    <Grid Margin="0,0,0,10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="150"/>
+                        </Grid.ColumnDefinitions>
+                        <CheckBox x:Name="AutoScanCheck" Content="Enable Automatic Background Threat Scanning" VerticalAlignment="Center"/>
+                        <ComboBox x:Name="ScanIntervalCombo" Grid.Column="1"/>
+                    </Grid>
+
+                    <CheckBox x:Name="BreachPopupsCheck" Content="Show Emergency Topmost Popup Alert on Breach" Margin="0,0,0,8"/>
+                    <CheckBox x:Name="BreachSoundCheck" Content="Play Audible Alarm Sound on Breach Detection" Margin="0,0,0,8"/>
+                    <CheckBox x:Name="TrayNotifyCheck" Content="Send Native Windows Desktop Tray Notifications" Margin="0,0,0,6"/>
+                </StackPanel>
+            </ScrollViewer>
+
+            <!-- Footer Action Buttons -->
+            <Border Grid.Row="3" Background="{StaticResource BgSurface}" Padding="24,14"
+                    BorderBrush="{StaticResource BorderSubtle}" BorderThickness="0,1,0,0">
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                    <Button Content="Cancel" Style="{StaticResource GhostButton}" Click="Cancel_Click" Margin="0,0,10,0"/>
+                    <Button Content="Save &amp; Apply" Style="{StaticResource PrimaryButton}" Click="Save_Click"/>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </Border>
+</Window>

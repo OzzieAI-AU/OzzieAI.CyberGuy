@@ -1,0 +1,12 @@
+{
+  "version": 2,
+  "dgSpecHash": "nZzsJKqmfhQ=",
+  "success": true,
+  "projectFilePath": "C:\\Users\\Jingl\\Desktop\\OzzieAI Code\\OzzieAI.CyberGuy\\OzzieAI.CyberGuy\\OzzieAI.CyberGuy.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\Jingl\\.nuget\\packages\\system.diagnostics.eventlog\\11.0.1\\system.diagnostics.eventlog.11.0.1.nupkg.sha512",
+    "C:\\Users\\Jingl\\.nuget\\packages\\system.management\\10.0.0\\system.management.10.0.0.nupkg.sha512",
+    "C:\\Users\\Jingl\\.nuget\\packages\\system.serviceprocess.servicecontroller\\10.0.0\\system.serviceprocess.servicecontroller.10.0.0.nupkg.sha512"
+  ],
+  "logs": []
+}
